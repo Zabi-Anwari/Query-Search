@@ -1,7 +1,7 @@
 # IWS 3: Hybrid Search Library: Project Plan
 
-**Status:** planning only, nothing built yet.
-**Project folder:** `D:\Semester 5\Dataset and NLP\IWS 3`
+**Status:** finished on 2026-12-08. All phases (0–7) are done; §6 lists what each one built and checked.
+**Project folder:** `IWS 3` (this repository)
 **Way of working:** we build it together. At each checkpoint (🛑) I stop and you review or decide before I go on.
 
 ---
@@ -389,7 +389,7 @@ Run it in two terminals:
 | Library content | ✅ mixed set (science / literature / history / courses) |
 | Web stack | ✅ FastAPI (Python REST API) + React + TypeScript + Tailwind (Vite) |
 | Submission format | ✅ notebook + project: the notebook imports the engine and covers tasks 1–7 |
-| Project location | ✅ `D:\Semester 5\Dataset and NLP\IWS 3` |
+| Project location | ✅ a folder of its own, `IWS 3` (this repository) |
 | Pace of collaboration | ✅ stop at each 🛑 checkpoint |
 | Qdrant mode | ✅ embedded by default, no Docker; `QDRANT_URL` switches to a server or Qdrant Cloud |
 | Partial words | ✅ prefix expansion before the typo fallback (`photo` → `photosynthesis`) |

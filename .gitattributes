@@ -1,0 +1,3 @@
+# Keep Linux line endings in the bash scripts, also in a copy cloned on Windows:
+# bash will not run a script with Windows line endings.
+*.sh text eol=lf

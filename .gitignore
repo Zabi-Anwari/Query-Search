@@ -34,3 +34,7 @@ qdrant_storage/
 Thumbs.db
 .claude/
 *.log
+PLAN.md
+notebooks/
+docs/
+deploy/

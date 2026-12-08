@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "title": "Photosynthesis: Capturing Light in Leaves",
+    "category": "science",
+    "year": 2019,
+    "text": "Photosynthesis is the process that allows leaves, algae and some bacteria to store the energy of light in chemical form. Inside leaf cells, tiny structures called chloroplasts contain the pigment chlorophyll, which absorbs red and blue light. During the light-dependent reactions, water molecules are split, oxygen is released to the air, and the captured energy is stored in the carrier molecules ATP and NADPH. In the second stage, known as the Calvin cycle, the enzyme RuBisCO fixes carbon dioxide from the atmosphere, and the stored energy is used to build glucose. Glucose fuels growth or is converted to starch for later use. Almost every food chain on Earth begins with this process, and the oxygen we breathe is one of its by-products."
+  },
+  {
+    "id": 2,
+    "title": "CRISPR-Cas9 and Gene Editing",
+    "category": "science",
+    "year": 2021,
+    "text": "CRISPR-Cas9 is a gene-editing tool adapted from a defence system that bacteria use against viruses. Bacteria store short pieces of viral DNA in their genome, in regions called CRISPR (clustered regularly interspaced short palindromic repeats). When the same virus attacks again, the Cas9 protein, guided by a matching RNA sequence, cuts the invader’s DNA. In 2012 Jennifer Doudna and Emmanuelle Charpentier showed that this system can be programmed: by changing the guide RNA, scientists can direct Cas9 to almost any location in a genome and make a precise cut. The cell then repairs the break, which lets researchers switch genes off or insert new sequences. The method earned the 2020 Nobel Prize in Chemistry. It is now used to study diseases, to develop crops that resist drought, and in clinical trials for inherited blood disorders such as sickle cell disease."
+  },
+  {
+    "id": 3,
+    "title": "Climate Change and the Greenhouse Effect",
+    "category": "science",
+    "year": 2024,
+    "text": "The greenhouse effect is the natural process by which certain gases in the atmosphere trap heat radiated from the Earth’s surface. Carbon dioxide, methane and water vapour let incoming solar radiation pass through but absorb part of the infrared energy that the surface sends back, keeping the planet habitable. Since the Industrial Revolution, burning coal, oil and gas, together with deforestation, has raised the concentration of carbon dioxide from about 280 to more than 420 parts per million. The result is climate change: average surface temperatures have risen by roughly 1.2 °C, glaciers and ice sheets are shrinking, sea levels are rising, and heatwaves, droughts and floods are becoming more frequent. Droughts already threaten wheat and rice harvests in several regions. The Paris Agreement of 2015 aims to limit the rise to well below 2 °C, which requires cutting emissions sharply this century."
+  },
+  {
+    "id": 4,
+    "title": "The Reticulated Python",
+    "category": "science",
+    "year": 2014,
+    "text": "The reticulated python (Malayopython reticulatus) is the longest snake in the world. It lives in the rainforests, woodlands and river valleys of South and Southeast Asia, and it is a strong swimmer that has colonised many small islands. Adults commonly reach five to six metres, and the longest reliably measured individuals approached seven metres. Its name comes from the complex, net-like pattern of its scales. The python is not venomous: it ambushes birds, mammals and sometimes deer or pigs, then kills them by constriction, tightening its coils each time the prey breathes out. Females lay up to about eighty eggs and coil around the clutch to protect it until it hatches. Although the species is still widespread, it is hunted in large numbers for its skin, for food and for the pet trade."
+  },
+  {
+    "id": 5,
+    "title": "Black Holes and Hawking Radiation",
+    "category": "science",
+    "year": 2023,
+    "text": "A black hole is a region of space where gravity is so strong that nothing, not even light, can escape. It forms when the core of a very massive star collapses at the end of its life. The boundary of no return is called the event horizon; its size is set by the Schwarzschild radius, which grows with the mass. In 1974 Stephen Hawking combined quantum theory with general relativity and predicted that black holes are not completely black: they should emit faint thermal radiation, now called Hawking radiation, and slowly lose mass until they evaporate. For stellar black holes this radiation is far too weak to detect. Observations have nevertheless confirmed that black holes exist: in 2015 the LIGO detectors recorded gravitational waves from two merging black holes, and in 2019 the Event Horizon Telescope published the first image of the shadow of the black hole in the galaxy M87."
+  },
+  {
+    "id": 6,
+    "title": "Rumi and the Masnavi",
+    "category": "literature",
+    "year": 2018,
+    "text": "Jalal al-Din Rumi (1207–1273) was a Persian poet, jurist and Sufi mystic. Traditionally said to have been born in Balkh, in present-day Afghanistan, he fled the Mongol advance with his family and settled in Konya, in Anatolia, where he taught as a religious scholar. His life changed in 1244 when he met the wandering dervish Shams of Tabriz; their intense friendship turned Rumi into a poet of divine love. After Shams disappeared, Rumi poured his longing into thousands of lyric poems collected in the Divan-e Shams-e Tabrizi. His greatest work, the Masnavi, is a long poem in six books of rhyming couplets that teaches through stories, fables and reflections. It opens with the famous image of a reed flute lamenting its separation from the reed bed, a symbol of the soul longing to return to its origin."
+  },
+  {
+    "id": 7,
+    "title": "Frankenstein; or, The Modern Prometheus",
+    "category": "literature",
+    "year": 2015,
+    "text": "Frankenstein; or, The Modern Prometheus is a novel by Mary Shelley, first published anonymously in 1818. It grew out of a ghost-story contest held at Lake Geneva in 1816, when Shelley was only eighteen. The story is framed by the letters of Robert Walton, an explorer sailing towards the North Pole, who rescues the exhausted Victor Frankenstein from the ice. Victor tells how, as a young scientist in Ingolstadt, he discovered the secret of life and assembled a living creature from dead matter, only to abandon it in horror. Rejected by everyone it meets, the intelligent and articulate creature turns to revenge and destroys those Victor loves. The subtitle compares Victor to Prometheus, the Titan who stole fire from the gods and was punished for it. The novel is often called the first work of science fiction."
+  },
+  {
+    "id": 8,
+    "title": "Alice's Adventures in Wonderland",
+    "category": "literature",
+    "year": 2012,
+    "text": "Alice’s Adventures in Wonderland is a children’s novel by Lewis Carroll, the pen name of the Oxford mathematician Charles Lutwidge Dodgson, published in 1865. Bored on a riverbank, Alice follows a White Rabbit with a pocket watch down a rabbit-hole and falls into a world where logic is turned upside down. Drinking from a bottle and eating small cakes make her shrink and grow. Soaked by a pool of her own tears, she joins a group of animals in a “Caucus-race”, in which everyone runs in circles and everyone wins. She meets the hookah-smoking Caterpillar, the grinning Cheshire Cat, the Mad Hatter and the March Hare at an endless tea party, and finally the furious Queen of Hearts, whose answer to every problem is “Off with their heads!” The book plays with puns, parody and nonsense verse."
+  },
+  {
+    "id": 9,
+    "title": "Kafka's The Metamorphosis",
+    "category": "literature",
+    "year": 2020,
+    "text": "The Metamorphosis is a novella by Franz Kafka, published in 1915. Its famous first sentence tells how Gregor Samsa, a travelling salesman, awakens one morning in his bed to find himself transformed into a monstrous insect. Gregor has been supporting his parents and his younger sister, Grete, through a job he hates, and his first worry is not his new body but being late for the office. His family is horrified. His father drives him back to his room with violence, while Grete at first brings him food and cleans the room. Over the following months Gregor becomes a burden, and the family’s patience turns to resentment. An apple thrown by his father lodges in his back; the wound festers, and Gregor weakens and dies alone, after which the relieved family begins to plan a brighter future. The story is widely interpreted through themes of alienation, guilt and the dehumanising pressure of work."
+  },
+  {
+    "id": 10,
+    "title": "The Silk Road",
+    "category": "history",
+    "year": 2017,
+    "text": "The Silk Road was a network of overland trade routes that, from the second century BCE, linked the Han dynasty capital Chang’an with Central Asia, Persia, India and the Mediterranean world. Few traders covered the whole distance. Instead, goods passed from hand to hand along the way, carried by camel caravans across deserts and mountain passes and exchanged in oasis cities such as Kashgar, Samarkand and Bukhara, where Sogdian middlemen were especially active. Silk moved westward, while horses, glassware, silver and wool moved east. Ideas travelled too: Buddhism spread from India across Central Asia, and papermaking reached the Islamic world by the eighth century. Diseases also followed the routes, most notably the Black Death in the fourteenth century. The name “Silk Road” itself is modern; it was coined in 1877 by the German geographer Ferdinand von Richthofen."
+  },
+  {
+    "id": 11,
+    "title": "Gutenberg and the Printing Press",
+    "category": "history",
+    "year": 2013,
+    "text": "Around 1440, the goldsmith Johannes Gutenberg of Mainz began developing a printing system that combined several inventions: metal movable type cast in a hand mould, an oil-based ink that stuck to metal, and a wooden screw press adapted from the presses used to make wine and paper. Each letter was a separate piece that could be arranged into pages, locked in a frame, inked and pressed onto paper or vellum, then reused. His most famous product, the Gutenberg Bible, was completed around 1455 in an edition of about 180 copies. Within fifty years, print shops were operating in more than two hundred towns, and millions of volumes had been produced. Cheap printed texts helped the Protestant Reformation, standardised spelling and languages, and made scientific results easier to share and check, laying the groundwork for the scientific revolution."
+  },
+  {
+    "id": 12,
+    "title": "The Fall of Constantinople, 1453",
+    "category": "history",
+    "year": 2022,
+    "text": "On 29 May 1453, Constantinople, the capital of the Byzantine Empire for more than a thousand years, fell to the Ottoman army of Sultan Mehmed II. The city was protected by the massive Theodosian Walls, which had resisted attackers for centuries, but the Ottomans brought enormous bronze cannons, some cast by the Hungarian engineer Orban, which battered the walls for weeks. Mehmed also had ships dragged overland on greased logs into the Golden Horn, bypassing the great chain that closed the harbour. About seven thousand defenders faced an army many times larger. The last emperor, Constantine XI Palaiologos, died fighting when the city was stormed. Mehmed made Constantinople the new Ottoman capital, and the event is often used to mark the end of the Middle Ages. Greek scholars fleeing to Italy brought manuscripts that fed the Renaissance."
+  },
+  {
+    "id": 13,
+    "title": "Apollo 11 and the First Moon Landing",
+    "category": "history",
+    "year": 2019,
+    "text": "On 20 July 1969, Apollo 11 became the first crewed mission to land on the Moon, the climax of the Space Race between the United States and the Soviet Union. A Saturn V rocket launched Neil Armstrong, Buzz Aldrin and Michael Collins from Florida on 16 July. While Collins orbited in the command module Columbia, Armstrong and Aldrin descended in the lunar module Eagle. After computer alarms and a boulder field forced Armstrong to steer manually, they touched down in the Sea of Tranquillity with less than a minute of fuel left. Armstrong stepped onto the surface and said, “That’s one small step for man, one giant leap for mankind.” The astronauts spent about two and a half hours outside, collected 21.5 kilograms of lunar samples and planted a flag before rejoining Collins. They splashed down in the Pacific Ocean on 24 July. An estimated 600 million people watched the landing on television."
+  },
+  {
+    "id": 14,
+    "title": "NLP-305: Natural Language Processing",
+    "category": "courses",
+    "year": 2024,
+    "text": "NLP-305 Natural Language Processing is a third-year course on teaching computers to analyse, search and generate human language. The first half covers the classical pipeline: tokenisation, stemming and lemmatisation, part-of-speech tagging, named-entity recognition, and text representation with bag-of-words and TF-IDF. Students then build search systems with inverted indexes and BM25 ranking, add fuzzy matching with Levenshtein distance, and compare them with semantic search based on sentence embeddings stored in a vector database. The second half introduces transformer models, fine-tuning for classification, and retrieval-augmented generation (RAG) with small local language models. Weekly labs use Jupyter notebooks, and the final project is a working search or question-answering application evaluated on a test set of queries. Prerequisites: CS-101 and an introductory statistics course. Assessment: labs 40%, individual project 40%, written exam 20%."
+  },
+  {
+    "id": 15,
+    "title": "CS-101: Introduction to Programming with Python",
+    "category": "courses",
+    "year": 2025,
+    "text": "CS-101 is a first-year course for students with no previous coding experience. Using the Python programming language, it teaches how to think like a programmer: breaking problems into small steps, writing clear functions, and testing code. Topics include variables and data types, conditions and loops, lists and dictionaries, reading and writing files, handling errors, and an introduction to object-oriented programming with classes. In the last weeks students work with popular libraries, using pandas to clean a small dataset and matplotlib to plot it. Every week there is a two-hour lab with short exercises that are checked by automated tests, and a mini project in which students write a text-based game or a simple data report. The course is the prerequisite for later modules in data science and natural language processing. Assessment: weekly exercises 30%, mini project 30%, final exam 40%."
+  }
+]

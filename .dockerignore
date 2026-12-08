@@ -1,0 +1,18 @@
+# Only frontend/ and backend/ (without tests) go into the image.
+.git
+.venv
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache
+**/.ipynb_checkpoints
+frontend/node_modules
+frontend/dist
+backend/tests
+backend/scripts
+notebooks
+docs
+scripts
+deploy
+*.md
+.env
+.env.*

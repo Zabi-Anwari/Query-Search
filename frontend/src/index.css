@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/*
+  Hikma design tokens.
+  Two inks run through the whole app: green for words (BM25 keyword search) and
+  blue for meaning (semantic search). Hybrid uses both. Yellow highlighter marks
+  show where the query's words appear in a text.
+
+  Light/dark: :root follows the system (color-scheme: light dark) unless the
+  <meta name="color-scheme"> was pinned by the theme toggle; every colour is a
+  light-dark() pair, so one declaration serves both schemes.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* `dark:` variant = the scheme actually rendered (pinned override or system preference) */
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(> head > meta[name="color-scheme"][content="light"])) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-serif: "Alegreya Variable", "Alegreya", Georgia, serif;
+  --font-sans: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+
+  --color-paper: light-dark(#fbf6ea, #141c19);
+  --color-leaf: light-dark(#fffdf7, #1b2622);
+  --color-ink: light-dark(#1d2622, #ece5d3);
+  --color-graphite: light-dark(#5a6057, #a9aea1);
+  --color-rule: light-dark(#e2d7bf, #2f3c36);
+  --color-words: light-dark(#2d5a4c, #8cc5ae);
+  --color-meaning: light-dark(#34508a, #a3b7ec);
+  --color-marker: light-dark(#f5dc5a, rgb(232 194 64 / 0.42));
+  --color-marked-ink: light-dark(#1d2622, #fff6d8);
+  --color-danger: light-dark(#9a3b2e, #f0a08f);
+
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+  --text-query: 2rem;
+  --text-query--line-height: 1.25;
+}
+
+@layer base {
+  html {
+    accent-color: var(--color-words);
+    scrollbar-color: var(--color-rule) var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variant-numeric: proportional-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-words);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-marker);
+    color: var(--color-marked-ink);
+  }
+}
+
+/* ------------------------------------------------------------------ marks */
+/* A felt-tip highlighter: slightly uneven ends, drawn as a background image so
+   it can sweep in from the left when new results arrive. */
+mark.hl {
+  color: var(--color-marked-ink);
+  background-color: transparent;
+  background-image: linear-gradient(var(--color-marker), var(--color-marker));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 0.18em 0.4em 0.22em 0.35em;
+  padding-inline: 0.1em;
+  margin-inline: -0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-image: none;
+    background-color: Mark;
+    color: MarkText;
+  }
+}
+
+.swipe mark.hl {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hl-swipe 0.55s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+    animation-delay: calc(var(--hl-delay, 0) * 1ms);
+  }
+}
+
+@keyframes hl-swipe {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* --------------------------------------------------------------- details */
+/* Disclosure with a chevron next to its label; the panel slides open where the
+   browser can animate to auto height, and simply appears elsewhere. */
+details.disclosure > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4ch;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    inline-size: 0.85em;
+    block-size: 0.85em;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      transition: rotate 0.2s;
+    }
+  }
+}
+
+details.disclosure[open] > summary::before {
+  rotate: 0deg;
+}
+
+details.disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.disclosure::details-content {
+    transition: block-size, content-visibility;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* -------------------------------------------------------- theme toggle */
+/* The toggle shows the action ("Switch to dark theme") for the scheme that is
+   rendered now; pure CSS, so it stays right when the system setting changes. */
+.theme-when-light {
+  display: inline-flex;
+}
+.theme-when-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  .theme-when-light {
+    display: none;
+  }
+  .theme-when-dark {
+    display: inline-flex;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    .theme-when-light {
+      display: none;
+    }
+    .theme-when-dark {
+      display: inline-flex;
+    }
+  }
+}
+
+/* ------------------------------------------------------------- helpers */
+.oldstyle {
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+.figures {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* the search line: written on a ruled line, not typed into a box */
+.query-line {
+  background: transparent;
+  border: 0;
+  border-block-end: 2px solid var(--color-ink);
+  border-radius: 0;
+
+  &::placeholder {
+    color: var(--color-graphite);
+    opacity: 0.75;
+  }
+  &:focus-visible {
+    outline: none;
+    border-block-end-color: var(--color-words);
+    box-shadow: 0 2px 0 0 var(--color-words);
+  }
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+/* scrollable table regions keep a visible focus ring */
+.table-scroll:focus-visible {
+  outline-offset: 2px;
+}

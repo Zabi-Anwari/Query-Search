@@ -1,0 +1,186 @@
+{
+  "_about": {
+    "description": "Query test matrix for the hybrid search library. Every query records the expected document ids and our prediction of which method wins, written BEFORE the engine exists.",
+    "expect_values": {
+      "ranked": "the expected documents should appear in the top 3",
+      "all_in_top": "every expected document should appear in the top 3",
+      "no_good_match": "nothing relevant exists; the engine should say so instead of returning junk",
+      "validation_error": "the query is invalid and should be rejected with a clear message",
+      "pagination": "paging through results must give no duplicates and no gaps",
+      "same_as": "must return exactly the same results as same_as_query"
+    },
+    "predicted_winner_values": ["bm25", "semantic", "hybrid", "all", "n/a"]
+  },
+  "queries": [
+    {
+      "id": "A1", "group": "exact", "query": "NLP-305",
+      "expected": [14], "expect": "ranked", "predicted_winner": "bm25", "in_report": true,
+      "purpose": "A course code carries no meaning an embedding model can use."
+    },
+    {
+      "id": "A2", "group": "exact", "query": "1453",
+      "expected": [12], "expect": "ranked", "predicted_winner": "bm25", "in_report": false,
+      "purpose": "A bare number: exact match only."
+    },
+    {
+      "id": "A3", "group": "exact", "query": "CRISPR-Cas9",
+      "expected": [2], "expect": "ranked", "predicted_winner": "bm25", "in_report": true,
+      "purpose": "Acronym with a hyphen; tests the tokenizer and exact matching."
+    },
+    {
+      "id": "A4", "group": "exact", "query": "Shams of Tabriz",
+      "expected": [6], "expect": "ranked", "predicted_winner": "bm25", "in_report": false,
+      "purpose": "A rare proper name that dense search may ignore."
+    },
+
+    {
+      "id": "B1", "group": "semantic", "query": "a man who wakes up as a bug",
+      "expected": [9], "expect": "ranked", "predicted_winner": "semantic", "in_report": true,
+      "purpose": "Paraphrase: the document says 'awakens' and 'monstrous insect', never 'man', 'wakes' or 'bug'."
+    },
+    {
+      "id": "B2", "group": "semantic", "query": "how green plants turn sunshine into sugar",
+      "expected": [1], "expect": "ranked", "predicted_winner": "semantic", "in_report": true,
+      "purpose": "Paraphrase: the document says 'leaves', 'light energy' and 'glucose'."
+    },
+    {
+      "id": "B3", "group": "semantic", "query": "global warming",
+      "expected": [3], "expect": "ranked", "predicted_winner": "semantic", "in_report": false,
+      "purpose": "Synonym: the document says 'climate change' and 'rising temperatures'."
+    },
+    {
+      "id": "B4", "group": "semantic", "query": "merchants travelling between China and Rome",
+      "expected": [10], "expect": "ranked", "predicted_winner": "semantic", "in_report": false,
+      "purpose": "Paraphrase: the document says 'traders', 'caravans', 'Han dynasty' and 'Mediterranean world'."
+    },
+
+    {
+      "id": "C1", "group": "typo", "query": "photosynthsis",
+      "typos": [{"typed": "photosynthsis", "meant": "photosynthesis", "edits": 1}],
+      "expected": [1], "expect": "ranked", "predicted_winner": "bm25", "in_report": true,
+      "purpose": "One missing letter; the Levenshtein fallback should fix it."
+    },
+    {
+      "id": "C2", "group": "typo", "query": "Frankenstien",
+      "typos": [{"typed": "frankenstien", "meant": "frankenstein", "edits": 2}],
+      "expected": [7], "expect": "ranked", "predicted_winner": "bm25", "in_report": true,
+      "purpose": "Swapped letters cost 2 edits in Levenshtein distance (no transposition operation)."
+    },
+    {
+      "id": "C3", "group": "typo", "query": "Gutenburg printing pres",
+      "typos": [
+        {"typed": "gutenburg", "meant": "gutenberg", "edits": 1},
+        {"typed": "pres", "meant": "press", "edits": 1}
+      ],
+      "expected": [11], "expect": "ranked", "predicted_winner": "bm25", "in_report": false,
+      "purpose": "Two typos in one query, one of them in a short word (max distance 1)."
+    },
+    {
+      "id": "C4", "group": "typo", "query": "fotosinthesis",
+      "typos": [{"typed": "fotosinthesis", "meant": "photosynthesis", "edits": 3}],
+      "expected": [1], "expect": "ranked", "predicted_winner": "semantic", "in_report": true,
+      "purpose": "Three edits: beyond the fallback (max 2). Can semantic search rescue it?"
+    },
+    {
+      "id": "C5", "group": "typo", "query": "moon lending",
+      "typos": [{"typed": "lending", "meant": "landing", "edits": 1, "real_word": true}],
+      "expected": [13], "expect": "ranked", "predicted_winner": "bm25", "in_report": false,
+      "purpose": "Real-word typo: 'lending' is a correct English word (in the dictionary), so it is not corrected; the document is still found through 'moon'. Planned as a plain typo; reclassified in Phase 2."
+    },
+    {
+      "id": "C6", "group": "typo", "query": "space rice",
+      "typos": [{"typed": "rice", "meant": "race", "edits": 1, "real_word": true}],
+      "expected": [13], "expect": "ranked", "predicted_winner": "semantic", "in_report": false,
+      "purpose": "Known limitation: 'rice' is a real word in the library (climate document), so the fallback never fires and BM25 is pulled toward the wrong document."
+    },
+
+    {
+      "id": "D1", "group": "mixed", "query": "Gutenberg and how books spread across Europe",
+      "expected": [11], "expect": "ranked", "predicted_winner": "hybrid", "in_report": true,
+      "purpose": "Exact part ('Gutenberg') plus a meaning part; the document never says 'books', 'spread' or 'Europe'."
+    },
+    {
+      "id": "D2", "group": "mixed", "query": "Hawking and what happens at the edge of a black hole",
+      "expected": [5], "expect": "ranked", "predicted_winner": "hybrid", "in_report": false,
+      "purpose": "Exact name plus a paraphrase of 'event horizon'."
+    },
+
+    {
+      "id": "E1", "group": "ambiguity", "query": "python",
+      "expected": [4, 15], "expect": "all_in_top", "predicted_winner": "all", "in_report": true,
+      "purpose": "Ambiguous word: the snake and the programming language."
+    },
+    {
+      "id": "E2", "group": "ambiguity", "query": "python",
+      "filters": {"category": "science"},
+      "expected": [4], "expect": "ranked", "predicted_winner": "all", "in_report": false,
+      "purpose": "A category filter resolves the ambiguity: the snake."
+    },
+    {
+      "id": "E3", "group": "ambiguity", "query": "python",
+      "filters": {"category": "courses"},
+      "expected": [15], "expect": "ranked", "predicted_winner": "all", "in_report": false,
+      "purpose": "A category filter resolves the ambiguity: the language."
+    },
+
+    {
+      "id": "F1", "group": "filter", "query": "space",
+      "filters": {"year_from": 2020},
+      "expected": [5], "expect": "ranked", "predicted_winner": "all", "in_report": false,
+      "purpose": "A year filter removes the 2019 Apollo document and keeps the 2023 black-hole document."
+    },
+    {
+      "id": "F2", "group": "filter", "query": "programming",
+      "filters": {"category": "literature"},
+      "expected": [], "expect": "no_good_match", "predicted_winner": "n/a", "in_report": false,
+      "purpose": "The filter removes the only relevant document; the engine must report 'no good match'."
+    },
+
+    {
+      "id": "G1", "group": "pagination", "query": "history of science",
+      "page_size": 3, "pages": 3,
+      "expected": [], "expect": "pagination", "predicted_winner": "n/a", "in_report": false,
+      "purpose": "Pages 1-3 must have no duplicates and no gaps, with a stable total count."
+    },
+
+    {
+      "id": "H1", "group": "negative", "query": "chocolate cake recipe",
+      "expected": [], "expect": "no_good_match", "predicted_winner": "n/a", "in_report": true,
+      "purpose": "Not in the library. BM25 scores 0, but dense search always returns something, so a relevance threshold is needed."
+    },
+
+    {
+      "id": "I1", "group": "edge", "query": "",
+      "expected": [], "expect": "validation_error", "predicted_winner": "n/a", "in_report": false,
+      "purpose": "An empty query must be rejected with a clear message, not crash."
+    },
+    {
+      "id": "I2", "group": "edge", "query": "the and of",
+      "expected": [], "expect": "no_good_match", "predicted_winner": "n/a", "in_report": false,
+      "purpose": "Stopwords only: IDF is close to 0, so nothing is really relevant."
+    },
+    {
+      "id": "I3", "group": "edge", "query": "crispr", "same_as_query": "CRISPR",
+      "expected": [2], "expect": "same_as", "predicted_winner": "all", "in_report": false,
+      "purpose": "Lowercase and uppercase must give identical results."
+    },
+    {
+      "id": "I4", "group": "edge", "query": "Caucus–Race",
+      "expected": [8], "expect": "ranked", "predicted_winner": "bm25", "in_report": false,
+      "purpose": "En dash in the query, curly quotes in the document: the tokenizer must still match (the bug from the class practice)."
+    },
+
+    {
+      "id": "J1", "group": "substring", "query": "photo",
+      "highlight": ["photo"],
+      "expected": [1], "expect": "ranked", "predicted_winner": "semantic", "in_report": false,
+      "purpose": "A partial word: not a BM25 token, and the fallback may 'correct' it wrongly. Highlighting must still mark 'photo' inside 'photosynthesis'."
+    },
+    {
+      "id": "J2", "group": "substring", "query": "Modern Prometheus",
+      "highlight": ["modern prometheus"],
+      "expected": [7], "expect": "ranked", "predicted_winner": "all", "in_report": false,
+      "purpose": "A phrase must be highlighted as one span, not as two separate words."
+    }
+  ]
+}

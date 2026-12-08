@@ -6,7 +6,6 @@ import { ThemeToggle } from "./ThemeToggle";
 const NAV = [
   { to: "/", label: "Search", end: true },
   { to: "/compare", label: "Compare" },
-  { to: "/evaluation", label: "Evaluation" },
   { to: "/how-it-works", label: "How it works" },
 ];
 
@@ -65,13 +64,6 @@ export function Layout() {
       <main id="content" className="mx-auto w-full max-w-6xl flex-1 px-5 pt-8 pb-16 sm:px-8 sm:pt-12">
         <Outlet />
       </main>
-
-      <footer className="border-t border-rule">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-graphite sm:px-8">
-          Hikma searches 15 library texts with BM25 keyword search, all-MiniLM-L6-v2 embeddings in Qdrant, and
-          Reciprocal Rank Fusion. Built for the IWS hybrid search task.
-        </p>
-      </footer>
     </div>
   );
 }

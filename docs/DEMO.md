@@ -58,8 +58,8 @@ A ten-minute tour of Hikma that shows each part of the task once. Every result b
 
 ## 9. Evaluation
 
-- **Do:** open **Evaluation**, then switch between all queries and the 9 report queries.
-- **See:** over 24 queries written before the engine: Hybrid hit@3 100% and MRR 0.89, Keyword 79% and 0.72, Semantic 75% and 0.72. Over the 9 report queries: Hybrid 100% and 0.83, Semantic 89% and 0.81, Keyword 67% and 0.56. The guessed winner was right for 21 of 24 queries. Below are the query-by-query table and the behaviour checks.
+- **Do:** in a terminal in the project folder, run `.venv\Scripts\python backend\scripts\evaluate.py --all` (it prints the scores over the 9 report queries and over all 24; `--all` lists every query in the table, not just the report ones). The notebook's Task 6 shows the same tables.
+- **See:** over 24 queries written before the engine: Hybrid hit@3 100% and MRR 0.89, Keyword 79% and 0.72, Semantic 75% and 0.72. Over the 9 report queries: Hybrid 100% and 0.83, Semantic 89% and 0.81, Keyword 67% and 0.56. The guessed winner was right for 21 of 24 queries. The output also has the top 3 of each query per method and the behaviour checks.
 - **Point:** each method fails on different queries, and fusing them finds the right text in the top 3 every time.
 
 ## 10. How it works

@@ -1,12 +1,13 @@
 """End-to-end checks with the real all-MiniLM-L6-v2 model.
 
 These cover behaviour that must hold for the web app (filters, no-match handling,
-paging, highlighting). Which method *wins* each query is not asserted here: that
-is measured and discussed in the evaluation (Phase 3).
+paging, highlighting). Which method *wins* each query is not asserted one by one:
+the last test only checks the totals that the notebook and the README report.
 """
 
 import pytest
 
+from library_search.evaluation import evaluate, summarize
 from library_search.search import Filters
 
 pytestmark = pytest.mark.model
@@ -105,3 +106,11 @@ def test_hybrid_paging_with_real_model(real_engine, queries):
         seen.extend(h.document.id for h in response.hits)
     assert len(seen) == len(set(seen))
     assert len(seen) == min(total, q.page_size * q.pages)
+
+
+def test_evaluation_matches_the_report(real_engine, queries):
+    results = evaluate(real_engine, list(queries.values()))
+    ranked = [r for r in results if r.methods and r.query.expected]
+    assert summarize(results)["hybrid"]["hit@3"] == 1.0
+    assert sum(r.prediction_ok is True for r in ranked) == 21 and len(ranked) == 24
+    assert all(r.passed for r in results if r.passed is not None)

@@ -2,7 +2,6 @@ import type {
   CompareResponse,
   DocumentDetail,
   DocumentSummary,
-  Evaluation,
   Facets,
   Health,
   SearchResponse,
@@ -79,6 +78,4 @@ export const api = {
     get<DocumentDetail>(`/documents/${id}`, { q }, signal),
 
   facets: (signal?: AbortSignal) => get<Facets>("/facets", {}, signal),
-
-  evaluation: (signal?: AbortSignal) => get<Evaluation>("/evaluation", {}, signal),
 };

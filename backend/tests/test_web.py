@@ -28,7 +28,7 @@ def client(fake_engine, dist):
 
 
 def test_root_and_app_routes_get_the_index(client):
-    for path in ["/", "/compare", "/documents/7", "/evaluation?scope=all", "/how-it-works"]:
+    for path in ["/", "/compare", "/documents/7", "/how-it-works"]:
         response = client.get(path)
         assert response.status_code == 200, path
         assert response.text == INDEX

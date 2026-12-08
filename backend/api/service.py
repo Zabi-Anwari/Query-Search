@@ -21,8 +21,6 @@ from collections.abc import Callable
 from typing import Literal, TypeVar
 
 from library_search.config import Settings
-from library_search.data import load_queries
-from library_search.evaluation import QueryResult, evaluate
 from library_search.search import SearchEngine
 
 log = logging.getLogger("library_search.api")
@@ -50,7 +48,6 @@ class EngineService:
         self.engine: SearchEngine | None = None
         self.build_seconds: float | None = None
         self._lock = threading.Lock()
-        self._evaluation: tuple[list[QueryResult], float] | None = None
 
     # ------------------------------------------------------------------ lifecycle
     def use(self, engine: SearchEngine) -> None:
@@ -102,13 +99,3 @@ class EngineService:
         engine = self.require()
         with self._lock:
             return task(engine)
-
-    def evaluation(self) -> tuple[list[QueryResult], float]:
-        """Results of the query test suite and the seconds it took (computed once, then cached)."""
-        engine = self.require()
-        with self._lock:
-            if self._evaluation is None:
-                started = time.perf_counter()
-                results = evaluate(engine, load_queries(self.settings.data_dir))
-                self._evaluation = (results, time.perf_counter() - started)
-            return self._evaluation

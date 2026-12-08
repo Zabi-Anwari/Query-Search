@@ -1,6 +1,7 @@
 # IWS 3: Hybrid Search Library: Project Plan
 
 **Status:** finished on 2026-12-08. All phases (0–7) are done; §6 lists what each one built and checked.
+**Changed after the review (2026-12-08):** the Evaluation page, its `/api/evaluation` endpoint and the page footer were removed. The evaluation itself stays in the notebook (Task 6) and `backend/scripts/evaluate.py`. The notebook was rewritten in the first person as the main submission: it shows the engine code next to each task and no longer describes the web app.
 **Project folder:** `IWS 3` (this repository)
 **Way of working:** we build it together. At each checkpoint (🛑) I stop and you review or decide before I go on.
 

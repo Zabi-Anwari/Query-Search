@@ -112,58 +112,6 @@ export interface Facets {
   year_max: number;
 }
 
-export interface Metric {
-  queries: number;
-  hit_at_3: number;
-  mrr: number;
-}
-
-export interface MethodEval {
-  top: number[];
-  scores: number[];
-  rank: number | null;
-  hit_at_3: boolean;
-  reciprocal_rank: number;
-  no_good_match: boolean;
-}
-
-export interface QueryEval {
-  id: string;
-  group: string;
-  query: string;
-  purpose: string;
-  expected: number[];
-  predicted_winner: string;
-  in_report: boolean;
-  filters: Filters;
-  winners: Mode[];
-  prediction_ok: boolean | null;
-  methods: Record<Mode, MethodEval>;
-}
-
-export interface Check {
-  id: string;
-  group: string;
-  query: string;
-  purpose: string;
-  filters: Filters;
-  passed: boolean;
-  note: string;
-}
-
-export interface Evaluation {
-  model: string;
-  semantic_threshold: number;
-  rrf_k: number;
-  summary_all: Record<Mode, Metric>;
-  summary_report: Record<Mode, Metric>;
-  predictions_correct: number;
-  predictions_total: number;
-  queries: QueryEval[];
-  checks: Check[];
-  took_ms: number;
-}
-
 export interface Health {
   status: "starting" | "ready" | "error";
   detail: string | null;

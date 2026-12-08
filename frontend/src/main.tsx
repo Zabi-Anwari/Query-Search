@@ -16,7 +16,6 @@ import { queryClient } from "./api/hooks";
 import { Layout } from "./components/Layout";
 import { ComparePage } from "./pages/ComparePage";
 import { DocumentPage } from "./pages/DocumentPage";
-import { EvaluationPage } from "./pages/EvaluationPage";
 import { HowItWorksPage } from "./pages/HowItWorksPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { SearchPage } from "./pages/SearchPage";
@@ -30,7 +29,6 @@ createRoot(document.getElementById("root")!).render(
             <Route index element={<SearchPage />} />
             <Route path="compare" element={<ComparePage />} />
             <Route path="documents/:id" element={<DocumentPage />} />
-            <Route path="evaluation" element={<EvaluationPage />} />
             <Route path="how-it-works" element={<HowItWorksPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

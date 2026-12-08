@@ -12,9 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from library_search.config import Settings
 from library_search.data import Document
-from library_search.evaluation import METHODS, QueryResult, summarize
 from library_search.fuzzy import QueryCorrection
 from library_search.highlight import Highlight, Snippet, Span
 from library_search.search import Filters, Hit, SearchResponse
@@ -145,59 +143,6 @@ class FacetsOut(BaseModel):
     year_max: int
 
 
-# -------------------------------------------------------------------- evaluation
-class MetricOut(BaseModel):
-    queries: int
-    hit_at_3: float
-    mrr: float
-
-
-class MethodEvalOut(BaseModel):
-    top: list[int]
-    scores: list[float]
-    rank: int | None = Field(description="rank of the first expected document (all of them for E1), from 1")
-    hit_at_3: bool
-    reciprocal_rank: float
-    no_good_match: bool
-
-
-class QueryEvalOut(BaseModel):
-    id: str
-    group: str
-    query: str
-    purpose: str
-    expected: list[int]
-    predicted_winner: str
-    in_report: bool
-    filters: FiltersOut
-    winners: list[str]
-    prediction_ok: bool | None
-    methods: dict[str, MethodEvalOut]
-
-
-class CheckOut(BaseModel):
-    id: str
-    group: str
-    query: str
-    purpose: str
-    filters: FiltersOut
-    passed: bool
-    note: str
-
-
-class EvaluationOut(BaseModel):
-    model: str
-    semantic_threshold: float
-    rrf_k: int
-    summary_all: dict[str, MetricOut]
-    summary_report: dict[str, MetricOut]
-    predictions_correct: int
-    predictions_total: int
-    queries: list[QueryEvalOut] = Field(description="queries with an expected document")
-    checks: list[CheckOut] = Field(description="behaviour checks: no match, paging, validation, case")
-    took_ms: float
-
-
 # ------------------------------------------------------------------------ health
 class EngineInfo(BaseModel):
     model: str
@@ -276,31 +221,3 @@ def facets_out(facets: dict) -> FacetsOut:
     return FacetsOut(documents=facets["documents"], year_min=facets["year_min"], year_max=facets["year_max"],
                      categories=[CategoryCount(name=k, count=v) for k, v in facets["categories"].items()])
 
-
-def _metrics(summary: dict[str, dict[str, float]]) -> dict[str, MetricOut]:
-    return {m: MetricOut(queries=int(s["queries"]), hit_at_3=s["hit@3"], mrr=s["MRR"]) for m, s in summary.items()}
-
-
-def evaluation_out(results: list[QueryResult], settings: Settings, seconds: float) -> EvaluationOut:
-    ranked = [r for r in results if r.methods and r.query.expected]
-    queries = [
-        QueryEvalOut(
-            id=r.query.id, group=r.query.group, query=r.query.query, purpose=r.query.purpose,
-            expected=list(r.query.expected), predicted_winner=r.query.predicted_winner,
-            in_report=r.query.in_report, filters=filters_out(r.query.filters),
-            winners=[m for m in METHODS if m in r.winners], prediction_ok=r.prediction_ok,
-            methods={m: MethodEvalOut(top=res.top, scores=res.scores, rank=res.rank, hit_at_3=res.hit_at_3,
-                                      reciprocal_rank=res.reciprocal_rank, no_good_match=res.no_good_match)
-                     for m, res in r.methods.items()},
-        )
-        for r in ranked
-    ]
-    checks = [CheckOut(id=r.query.id, group=r.query.group, query=r.query.query, purpose=r.query.purpose,
-                       filters=filters_out(r.query.filters), passed=bool(r.passed), note=r.note)
-              for r in results if r.passed is not None]
-    return EvaluationOut(
-        model=settings.model_name, semantic_threshold=settings.semantic_threshold, rrf_k=settings.rrf_k,
-        summary_all=_metrics(summarize(results)), summary_report=_metrics(summarize(results, only_report=True)),
-        predictions_correct=sum(r.prediction_ok is True for r in ranked), predictions_total=len(ranked),
-        queries=queries, checks=checks, took_ms=round(seconds * 1000, 1),
-    )

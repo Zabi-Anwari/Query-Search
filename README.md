@@ -5,12 +5,13 @@ Hikma searches a library of 15 texts in two ways at once: by the **words** you t
 embeddings in Qdrant). It merges the two rankings with Reciprocal Rank Fusion and
 marks where your query appears in each result.
 
-Initially it was built for a university IWS hybrid search task (Dataset and NLP, class 10). It comes
-in three forms that all run the same engine package:
+Initially it was built for a university IWS hybrid search task (Dataset and NLP, class 10). The main
+part is the **notebook** ([`notebooks/IWS_hybrid_search.ipynb`](notebooks/IWS_hybrid_search.ipynb)), which
+builds and evaluates the engine task by task (tasks 1–7). The engine is a Python package, so the same
+code also runs:
 
-- a **web app** with search, a three-way comparison, the evaluation and an explanation of each step;
-- a **REST API** (FastAPI);
-- a **notebook** that walks through tasks 1–7.
+- a **web app** with search, a three-way comparison and an explanation of each step;
+- a **REST API** (FastAPI).
 
 ![Hybrid search for ](docs/screenshots/search.png)
 
@@ -44,9 +45,7 @@ The web app adds:
 
 - Keyword search and semantic search fail on different queries, so the hybrid finds the right text in the top 3 every time.
 - 21 of the 24 guesses made before building were right, and all 7 behaviour checks pass.
-- Plain RRF ties when each list has a different first place. Qdrant then puts the keyword result first, so for "a man who wakes up as a bug" Kafka's *Metamorphosis* is second, not first. We kept plain RRF (k = 60, equal weights) and report this; the evaluation page and the notebook show the details.
-
-![The evaluation page: hit@3 and MRR per method](docs/screenshots/evaluation.png)
+- Plain RRF ties when each list has a different first place. Qdrant then puts the keyword result first, so for "a man who wakes up as a bug" Kafka's *Metamorphosis* is second, not first. We kept plain RRF (k = 60, equal weights) and report this; the notebook and `backend/scripts/evaluate.py` show the details.
 
 ## Quick start
 
@@ -92,7 +91,7 @@ The pieces can also be run by hand:
 - Web app: `npm run dev` in `frontend`.
 - Tests: `pytest` in `backend`, and `npm test` in `frontend`.
 
-There are 162 backend tests (engine, API, web serving, dev runner; 33 of them load the real model) and 37 web app tests.
+There are 161 backend tests (engine, API, web serving, dev runner; 33 of them load the real model) and 37 web app tests.
 
 ## Configuration
 
@@ -127,7 +126,6 @@ All endpoints use `GET`, under `/api`. Errors always look like `{"detail": "mess
 | `/api/compare?q=&limit=`                                                                  | the three methods side by side                                                                         |
 | `/api/documents`, `/api/documents/{id}?q=`                                              | the catalogue; one full text with its matches                                                          |
 | `/api/facets`                                                                             | shelves with counts, year range                                                                        |
-| `/api/evaluation`                                                                         | hit@3 and MRR, per-query top 3, predictions, behaviour checks                                          |
 
 ![Compare: one query ranked by keyword, semantic and hybrid search](docs/screenshots/compare.png)
 

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { EngineStatus } from "../components/EngineStatus";
 import { Shelves } from "../components/Shelves";
-import { EvaluationPage } from "../pages/EvaluationPage";
+import { ComparePage } from "../pages/ComparePage";
 import { ApiError } from "./client";
 import { apiAvailable, engineState, queryClient, shouldRetry } from "./hooks";
 import type { DocumentSummary, Health } from "./types";
@@ -29,10 +29,10 @@ const DOCUMENTS: DocumentSummary[] = [
   { id: 1, title: "Photosynthesis: How Leaves Capture Light", category: "science", year: 2019, words: 120 },
 ];
 
-function app(ui: ReactNode) {
+function app(ui: ReactNode, path = "/") {
   return (
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter>{ui}</MemoryRouter>
+      <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
     </QueryClientProvider>
   );
 }
@@ -141,9 +141,9 @@ describe("requests to the API", () => {
   it("show why when the index could not be built, without retrying", async () => {
     queryClient.setQueryData(["health"], health("error"));
     answer = () => ({ status: 503, body: { detail: BUILD_FAILED } });
-    render(app(<EvaluationPage />));
+    render(app(<ComparePage />, "/compare?q=light"));
     expect((await screen.findByRole("alert")).textContent).toBe(BUILD_FAILED);
-    expect(requested.filter((path) => path === "/api/evaluation")).toHaveLength(1);
+    expect(requested.filter((path) => path === "/api/compare")).toHaveLength(1);
   });
 
   it("say so when the server cannot be reached", async () => {

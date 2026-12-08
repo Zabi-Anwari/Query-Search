@@ -33,7 +33,8 @@ def test_health_reports_ready_engine(client):
 def test_docs_and_schema_are_served(client):
     assert client.get("/api/docs").status_code == 200
     paths = client.get("/api/openapi.json").json()["paths"]
-    assert {"/api/search", "/api/compare", "/api/documents/{doc_id}", "/api/evaluation"} <= set(paths)
+    assert {"/api/search", "/api/compare", "/api/documents/{doc_id}", "/api/facets"} <= set(paths)
+    assert "/api/evaluation" not in paths
 
 
 # ----------------------------------------------------------------------- search
@@ -161,19 +162,6 @@ def test_facets(client):
         "courses": 2, "history": 4, "literature": 4, "science": 5}
 
 
-# ------------------------------------------------------------------- evaluation
-def test_evaluation_shape_and_cache(client):
-    first = client.get("/api/evaluation").json()
-    assert set(first["summary_all"]) == {"bm25", "semantic", "hybrid"}
-    assert first["predictions_total"] == len(first["queries"]) > 0
-    assert {c["id"] for c in first["checks"]} >= {"H1", "I1", "G1"}
-    checks = {c["id"]: c for c in first["checks"]}
-    assert checks["F2"]["filters"] == {"category": "literature", "year_from": None, "year_to": None}
-    assert all(set(q["methods"]) == {"bm25", "semantic", "hybrid"} for q in first["queries"])
-    second = client.get("/api/evaluation").json()
-    assert second["took_ms"] == first["took_ms"]   # served from the cache
-
-
 # -------------------------------------------------------- loading / error states
 def test_while_loading_search_answers_503_and_health_says_starting(fake_engine):
     app = create_app(settings=fake_engine.settings, build_on_startup=False)
@@ -231,12 +219,3 @@ def test_cors_allows_the_dev_frontend(client):
     r = client.get("/api/health", headers={"Origin": "http://localhost:5173"})
     assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
 
-
-# ------------------------------------------------------------- with the real model
-@pytest.mark.model
-def test_real_evaluation_endpoint_matches_the_report(real_engine):
-    with TestClient(create_app(real_engine)) as c:
-        body = c.get("/api/evaluation").json()
-    assert body["summary_all"]["hybrid"]["hit_at_3"] == 1.0
-    assert body["predictions_correct"] == 21 and body["predictions_total"] == 24
-    assert all(check["passed"] for check in body["checks"])

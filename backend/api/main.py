@@ -8,7 +8,6 @@ Endpoints (all under /api):
     GET /documents              every document (id, title, category, year)
     GET /documents/{id}         one document, highlighted for an optional query
     GET /facets                 categories with counts, year range
-    GET /evaluation             the query test suite: hit@3, MRR, per-query tables
 
 Everything else is the web app (``frontend/dist``) when it is built, see ``web.py``.
 
@@ -42,13 +41,11 @@ from .schemas import (
     DocumentSummaryOut,
     EngineInfo,
     ErrorOut,
-    EvaluationOut,
     FacetsOut,
     HealthOut,
     Mode,
     SearchOut,
     document_out,
-    evaluation_out,
     facets_out,
     search_out,
     summary_out,
@@ -170,13 +167,6 @@ def document(
             summary="Categories and year range for the filters")
 def facets(service: EngineService = Depends(get_service)) -> FacetsOut:
     return facets_out(service.require().facets())
-
-
-@router.get("/evaluation", response_model=EvaluationOut, responses={503: {"model": ErrorOut}},
-            summary="Run the query test suite (cached after the first call)")
-def evaluation(service: EngineService = Depends(get_service)) -> EvaluationOut:
-    results, seconds = service.evaluation()
-    return evaluation_out(results, service.settings, seconds)
 
 
 # ------------------------------------------------------------------ errors

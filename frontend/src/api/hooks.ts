@@ -125,7 +125,3 @@ export function useDocument(id: number, q: string) {
 export function useFacets() {
   return useQuery({ queryKey: ["facets"], queryFn: ({ signal }) => api.facets(signal) });
 }
-
-export function useEvaluation() {
-  return useQuery({ queryKey: ["evaluation"], queryFn: ({ signal }) => api.evaluation(signal) });
-}

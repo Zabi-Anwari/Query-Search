@@ -36,6 +36,7 @@ Thumbs.db
 *.log
 PLAN.md
 notebooks/
-docs/
+docs/*
+!docs/screenshots/
 deploy/
 

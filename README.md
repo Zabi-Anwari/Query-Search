@@ -6,7 +6,7 @@ embeddings in Qdrant). It merges the two rankings with Reciprocal Rank Fusion an
 marks where your query appears in each result.
 
 Initially it was built for a university IWS hybrid search task (Dataset and NLP, class 10). The main
-part is the **notebook** ([`notebooks/IWS_hybrid_search.ipynb`](notebooks/IWS_hybrid_search.ipynb)), which
+part is the IWS **notebook** (submitted separately, not in this repository), which
 builds and evaluates the engine task by task (tasks 1–7). The engine is a Python package, so the same
 code also runs:
 
